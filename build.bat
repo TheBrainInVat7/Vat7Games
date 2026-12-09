@@ -10,6 +10,7 @@ set SRC=hello.c
 set BIN=bin
 set TARGET=%BIN%\hello.exe
 
+
 if [%1]==[] goto all
 if %1==all goto all
 if %1==run goto run
@@ -21,7 +22,8 @@ exit /b %ERRORLEVEL%
 
 
 :all
-echo all
+set CFLAGS=/std:c17 /Wall /WX
+cl %CFLAGS% %SRC% /Fo%BIN%\ /Fe%TARGET%
 exit /b %ERRORLEVEL%
 
 
