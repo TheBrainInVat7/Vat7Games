@@ -25,7 +25,7 @@ exit /b %ERRORLEVEL%
 if not exist %BIN% mkdir %BIN%
 set CFLAGS=/std:c17 /Wall /WX
 cl %CFLAGS% %SRC% /Fo%BIN%\ /Fe%TARGET%
-del /q /s %BIN%\*.o
+del /q /s %BIN%\*.obj>nul
 exit /b %ERRORLEVEL%
 
 
@@ -36,6 +36,6 @@ exit /b %ERRORLEVEL%
 
 
 :clean
-del /q /s %BIN%
+del /q /s %BIN%>nul
 rmdir %BIN%
 exit /b %ERRORLEVEL%
