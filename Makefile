@@ -4,7 +4,9 @@
 # Last Edited: 12/09/26
 
 .SILENT:
-.PHONY: all run clean windows
+.PHONY: all clean build build-windows \
+	build-pp build-pp-windows run-pp run-pp-windows \
+	build-iot build-iot-windows run-iot run-iot-windows
 
 # Compiler Settings
 CC = cc
@@ -29,30 +31,51 @@ CFLAGS = \
 
 
 # Source Files
-SRC = games/PiracyPrototype/ppmain.c
+PP_SRC = games/PiracyPrototype/ppmain.c
+IOT_SRC = games/IOTest/iotest.c
 
 # Targets
 BIN = bin
-TARGET = $(BIN)/PiracyPrototype
-WIN_TARGET = $(BIN)/PiracyPrototype.exe
+PP_TARGET = $(BIN)/PiracyPrototype
+PP_WIN_TARGET = $(BIN)/PiracyPrototype.exe
+IOT_TARGET = $(BIN)/ioTest
+IOT_WIN_TARGET = $(BIN)/ioTest.exe
 
 
 # Make commands
 all: build build-windows
 
-build:
+build: build-pp build-iot
+
+build-windows: build-pp-windows build-iot-windows
+
+build-pp:
 	mkdir -p $(BIN)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) $(PP_SRC) -o $(PP_TARGET)
 
-build-windows:
+build-iot:
 	mkdir -p $(BIN)
-	$(WINCC) $(CFLAGS) $(SRC) -o $(WIN_TARGET)
+	$(CC) $(CFLAGS) $(IOT_SRC) -o $(IOT_TARGET)
 
-run: build
-	./$(TARGET)
+build-pp-windows:
+	mkdir -p $(BIN)
+	$(WINCC) $(CFLAGS) $(PP_SRC) -o $(PP_WIN_TARGET)
 
-run-windows: build-windows
-	wine $(WIN_TARGET)
+build-iot-windows:
+	mkdir -p $(BIN)
+	$(WINCC) $(CFLAGS) $(IOT_SRC) -o $(IOT_WIN_TARGET)
+
+run-pp: build-pp
+	./$(PP_TARGET)
+
+run-pp-windows: build-pp-windows
+	wine $(PP_WIN_TARGET)
+
+run-iot: build-iot
+	./$(IOT_TARGET)
+
+run-iot-windows: build-iot-windows
+	wine $(IOT_WIN_TARGET)
 
 clean:
 	rm -rf $(BIN)
