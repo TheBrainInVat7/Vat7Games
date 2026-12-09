@@ -5,10 +5,10 @@ REM Date Created: 12/08/26
 REM Last Edited: 12/09/26
 
 
-set SRC=games\hello.c
+set SRC=games\PiracyPrototype\ppmain.c
 
 set BIN=bin
-set TARGET=%BIN%\hello.exe
+set TARGET=%BIN%\PiracyPrototype.exe
 
 
 if [%1]==[] goto all

@@ -29,12 +29,12 @@ CFLAGS = \
 
 
 # Source Files
-SRC = games/hello.c
+SRC = games/PiracyPrototype/ppmain.c
 
 # Targets
 BIN = bin
-TARGET = $(BIN)/hello
-WIN_TARGET = $(BIN)/hello.exe
+TARGET = $(BIN)/PiracyPrototype
+WIN_TARGET = $(BIN)/PiracyPrototype.exe
 
 
 # Make commands
