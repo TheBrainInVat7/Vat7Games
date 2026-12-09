@@ -1,3 +1,6 @@
+#My custom project config for neovim
+project.lua
+
 # directories
 /bin
 /build
