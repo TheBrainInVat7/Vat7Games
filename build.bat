@@ -2,10 +2,10 @@
 setlocal
 
 REM Date Created: 12/08/26
-REM Last Edited: 12/08/26
+REM Last Edited: 12/09/26
 
 
-set SRC=hello.c
+set SRC=src\hello.c
 
 set BIN=bin
 set TARGET=%BIN%\hello.exe
@@ -22,8 +22,10 @@ exit /b %ERRORLEVEL%
 
 
 :all
+if not exist %BIN% mkdir %BIN%
 set CFLAGS=/std:c17 /Wall /WX
 cl %CFLAGS% %SRC% /Fo%BIN%\ /Fe%TARGET%
+del /q /s %BIN%\*.o
 exit /b %ERRORLEVEL%
 
 
