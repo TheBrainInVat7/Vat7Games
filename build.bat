@@ -5,7 +5,7 @@ REM Date Created: 12/08/26
 REM Last Edited: 12/09/26
 
 
-set SRC=src\hello.c
+set SRC=games\hello.c
 
 set BIN=bin
 set TARGET=%BIN%\hello.exe

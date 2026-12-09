@@ -29,7 +29,7 @@ CFLAGS = \
 
 
 # Source Files
-SRC = src/hello.c
+SRC = games/hello.c
 
 # Targets
 BIN = bin
