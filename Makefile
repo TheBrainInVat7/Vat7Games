@@ -3,25 +3,50 @@
 # Created: 12/08/26
 # Last Edited: 12/08/26
 
-.PHONY: all, clean
+.SILENT:
+.PHONY: all run clean windows
+
+# Compiler Settings
+CC = cc
+WINCC = x86_64-w64-mingw32-gcc
+
+CFLAGS = \
+	-Werror \
+	-Wall \
+	-Wextra \
+	-Wpedantic \
+	-Wshadow \
+	-Wconversion \
+	-Wsign-conversion \
+	-Wcast-align \
+	-Wstrict-prototypes \
+	-Wmissing-prototypes \
+	-Wformat=2 \
+	-Wundef \
+	-Wnull-dereference \
+	-Wdouble-promotion \
+	-Wimplicit-fallthrough
+
 
 # Source Files
 SRC = hello.c
 
 # Targets
-BINDIR = bin
-TARGET = $(BINDIR)/hello
+TARGET = bin/hello
+WIN_TARGET = bin/hello.exe
 
 
 # Make commands
 all:
-	mkdir -p build
 	mkdir -p bin
-	$(CC) $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
 run:
 	./$(TARGET)
 
 clean:
-	rm -r build
-	rm -r bin
+	rm -rf bin
+
+windows:
+	mkdir -p bin
+	$(WINCC) $(CFLAGS) $(SRC) -o $(WIN_TARGET)
