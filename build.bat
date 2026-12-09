@@ -23,7 +23,7 @@ exit /b %ERRORLEVEL%
 
 :all
 if not exist %BIN% mkdir %BIN%
-set CFLAGS=/std:c17 /Wall /WX
+set CFLAGS=/std:c17 /Wall /WX /nologo
 cl %CFLAGS% %SRC% /Fo%BIN%\ /Fe%TARGET%
 del /q /s %BIN%\*.obj>nul
 exit /b %ERRORLEVEL%
