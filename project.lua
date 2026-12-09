@@ -24,12 +24,12 @@ local make = 'make -C '..project_dir
 -- Editor defaults listed below for reference:
 return {
 	c = {
-		run = make..' sdl',
+		run = make..' run',
 		build = make,
-		lint = make..' lint',
-		format_style = make..' clean',
-		test = make..' test',
-		custom = make..' wayland',
+		--lint = make..' lint',
+		--format_style = make..' clean',
+		--test = make..' test',
+		custom = make..' clean',
 	},
 	python = {
 		run = python..'%',

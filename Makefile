@@ -32,21 +32,27 @@ CFLAGS = \
 SRC = hello.c
 
 # Targets
-TARGET = bin/hello
-WIN_TARGET = bin/hello.exe
+BIN = bin
+TARGET = $(BIN)/hello
+WIN_TARGET = $(BIN)/hello.exe
 
 
 # Make commands
-all:
-	mkdir -p bin
+all: build build-windows
+
+build:
+	mkdir -p $(BIN)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
-run:
+build-windows:
+	mkdir -p $(BIN)
+	$(WINCC) $(CFLAGS) $(SRC) -o $(WIN_TARGET)
+
+run: build
 	./$(TARGET)
 
-clean:
-	rm -rf bin
+run-windows: build-windows
+	wine $(WIN_TARGET)
 
-windows:
-	mkdir -p bin
-	$(WINCC) $(CFLAGS) $(SRC) -o $(WIN_TARGET)
+clean:
+	rm -rf $(BIN)
