@@ -36,6 +36,5 @@ exit /b %ERRORLEVEL%
 
 
 :clean
-del /q /s %BIN%>nul
-rmdir %BIN%
+if exist %BIN% del /q /s %BIN%>nul & rmdir %BIN%>nul
 exit /b %ERRORLEVEL%
