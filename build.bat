@@ -7,8 +7,12 @@ REM Last Edited: 12/10/26
 
 REM ***SET VARIABLES***
 set BIN=bin
-set CFLAGS=/std:c17 /Wall /WX /nologo
+if not V7LIBC==1 set V7LIBC=0
 
+set CFLAGS=/std:c17 /Wall /WX /nologo
+set IFLAGS=-Iv7libc\include
+set DFLAGS="-DV7LIBC=%V7LIBC%"
+set CL="cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\"
 
 REM ***SOURCE FILES AND TARGETS***
 
@@ -62,7 +66,7 @@ REM Piracy Prototype
 :pp
 echo Building %PP_TARGET%
 if not exist %BIN% mkdir %BIN%
-cl %CFLAGS% %PP_SRC% /Fo%BIN%\ /Fe%PP_TARGET%
+%CL% %PP_SRC% /Fe%PP_TARGET%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
@@ -78,7 +82,7 @@ REM I/O Test
 :iot
 echo Building %IOT_TARGET%
 if not exist %BIN% mkdir %BIN%
-cl %CFLAGS% %IOT_SRC% /Fo%BIN%\ /Fe%IOT_TARGET%
+%CL% %IOT_SRC% /Fe%IOT_TARGET%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
