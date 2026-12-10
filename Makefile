@@ -14,6 +14,9 @@
 #####################
 CC = cc
 
+# Use Custome libc Implementations: 0=false, 1=true
+DV7LIBC = 1
+
 CFLAGS = \
 	-Werror \
 	-Wall \
@@ -30,6 +33,12 @@ CFLAGS = \
 	-Wnull-dereference \
 	-Wdouble-promotion \
 	-Wimplicit-fallthrough
+
+IFLAGS = \
+	 -Iv7libc/include
+
+DFLAGS = \
+	 -DV7LIBC=$(V7LIBC)
 
 CC_CALL = $(CC) $(CFLAGS) -o
 
