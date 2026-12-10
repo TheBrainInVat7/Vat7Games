@@ -60,8 +60,9 @@ IOT_TARGET = $(BIN)/ioTest
 all: pp iot
 
 clean:
-	@echo "Deleting $(BIN) directory"
+	@echo "Deleting $(BIN) directory..."
 	rm -rf $(BIN)
+	@echo "Cleanup complete"
 
 
 #############################
