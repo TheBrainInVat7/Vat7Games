@@ -1,16 +1,18 @@
-# Makefile
-#
-# Created: 12/08/26
-# Last Edited: 12/09/26
+#########################
+# Makefile              #
+#                       #
+# Created: 12/08/26     #
+# Last Edited: 12/10/26 #
+#########################
 
-.SILENT:
-.PHONY: all clean build build-windows \
-	build-pp build-pp-windows run-pp run-pp-windows \
-	build-iot build-iot-windows run-iot run-iot-windows
+#.SILENT:
+.PHONY: all clean pp run-pp iot run-iot
 
-# Compiler Settings
+
+#####################
+# Compiler Settings #
+#####################
 CC = cc
-WINCC = x86_64-w64-mingw32-gcc
 
 CFLAGS = \
 	-Werror \
@@ -29,53 +31,67 @@ CFLAGS = \
 	-Wdouble-promotion \
 	-Wimplicit-fallthrough
 
+CC_CALL = $(CC) $(CFLAGS) -o
 
-# Source Files
-PP_SRC = games/PiracyPrototype/ppmain.c
-IOT_SRC = games/IOTest/iotest.c
 
-# Targets
+###############
+# Directories #
+###############
 BIN = bin
+
+
+############################
+# Source Files and Targets #
+############################
+
+# Piracy Prototype
+PP_SRC = games/PiracyPrototype/ppmain.c
 PP_TARGET = $(BIN)/PiracyPrototype
-PP_WIN_TARGET = $(BIN)/PiracyPrototype.exe
+
+
+# I/O Test
+IOT_SRC = games/IOTest/iotest.c
 IOT_TARGET = $(BIN)/ioTest
-IOT_WIN_TARGET = $(BIN)/ioTest.exe
 
 
-# Make commands
-all: build build-windows
-
-build: build-pp build-iot
-
-build-windows: build-pp-windows build-iot-windows
-
-build-pp:
-	mkdir -p $(BIN)
-	$(CC) $(CFLAGS) $(PP_SRC) -o $(PP_TARGET)
-
-build-iot:
-	mkdir -p $(BIN)
-	$(CC) $(CFLAGS) $(IOT_SRC) -o $(IOT_TARGET)
-
-build-pp-windows:
-	mkdir -p $(BIN)
-	$(WINCC) $(CFLAGS) $(PP_SRC) -o $(PP_WIN_TARGET)
-
-build-iot-windows:
-	mkdir -p $(BIN)
-	$(WINCC) $(CFLAGS) $(IOT_SRC) -o $(IOT_WIN_TARGET)
-
-run-pp: build-pp
-	./$(PP_TARGET)
-
-run-pp-windows: build-pp-windows
-	wine $(PP_WIN_TARGET)
-
-run-iot: build-iot
-	./$(IOT_TARGET)
-
-run-iot-windows: build-iot-windows
-	wine $(IOT_WIN_TARGET)
+####################
+# General Commands #
+# ##################
+all: $(PP_TARGET) $(IOT_TARGET)
 
 clean:
 	rm -rf $(BIN)
+
+
+#############################
+# Program-Specific Commands #
+#############################
+
+# Piracy Prototype
+pp: $(PP_TARGET)
+
+run-pp: $(PP_TARGET)
+	./$(PP_TARGET)
+
+
+# I/O Test
+iot: $(IOT_TARGET)
+
+run-iot: $(IOT_TARGET)
+	./$(IOT_TARGET)
+
+
+######################
+# Target Build Rules #
+######################
+
+# Piracy Prototype
+$(PP_TARGET):
+	mkdir -p $(BIN)
+	$(CC_CALL) $(PP_TARGET) $(PP_SRC)
+
+
+# I/O Test
+$(IOT_TARGET):
+	mkdir -p $(BIN)
+	$(CC_CALL) $(IOT_TARGET) $(IOT_SRC)

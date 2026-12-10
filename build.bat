@@ -1,40 +1,89 @@
-@echo off
+@echo on
 setlocal
 
 REM Date Created: 12/08/26
-REM Last Edited: 12/09/26
+REM Last Edited: 12/10/26
 
 
-set SRC=games\PiracyPrototype\ppmain.c
-
+REM ***SET VARIABLES***
 set BIN=bin
-set TARGET=%BIN%\PiracyPrototype.exe
+set CFLAGS=/std:c17 /Wall /WX /nologo
 
 
+REM ***SOURCE FILES AND TARGETS***
+
+REM Piracy Prototype
+set PP_SRC=games\PiracyPrototype\ppmain.c
+set PP_TARGET=%BIN%\PiracyPrototype.exe
+
+
+REM I/O Test
+set IOT_SRC=games\IOTest\iotest.c
+set IOT_TARGET=%BIN%\ioTest.exe
+
+
+REM ***HANDLE COMMANDS***
 if [%1]==[] goto all
 if %1==all goto all
-if %1==run goto run
+if %1==pp goto pp
+if %1==run-pp goto run_pp
+if %1==iot goto iot
+if %1==run-iot goto run_iot
 if %1==clean goto clean
 
 echo Unrecognized Argument "%1"
-echo Usage: build.bat [all ^| run ^| clean]
+echo Usage: build.bat [all ^| clean ^| pp ^| run-pp ^| iot ^| run-iot]
+echo Commands use program abbreviations as follows:
+echo pp = PiracyPrototype
+echo iot = I/O Test
 exit /b %ERRORLEVEL%
 
 
+REM ***GENERAL COMMANDS***
+
+REM Compile all programs
 :all
-if not exist %BIN% mkdir %BIN%
-set CFLAGS=/std:c17 /Wall /WX /nologo
-cl %CFLAGS% %SRC% /Fo%BIN%\ /Fe%TARGET%
-del /q /s %BIN%\*.obj>nul
-exit /b %ERRORLEVEL%
+call %0 pp
+call %0 iot
+goto :end
 
 
-:run
-if not exist %TARGET% call %0
-call %TARGET%
-exit /b %ERRORLEVEL%
-
-
+REM Delete all build artifacts and binaries
 :clean
 if exist %BIN% del /q /s %BIN%>nul & rmdir %BIN%>nul
+goto :end
+
+
+REM ***PROGRAM SPECIFIC COMMANDS***
+
+REM Piracy Prototype
+:pp
+if not exist %BIN% mkdir %BIN%
+cl %CFLAGS% %PP_SRC% /Fo%BIN%\ /Fe%PP_TARGET%
+del /q /s %BIN%\*.obj>nul
+goto :end
+
+
+:run_pp
+if not exist %PP_TARGET% call "%0 pp"
+call %PP_TARGET%
+goto :end
+
+
+REM I/O Test
+:iot
+if not exist %BIN% mkdir %BIN%
+cl %CFLAGS% %IOT_SRC% /Fo%BIN%\ /Fe%IOT_TARGET%
+del /q /s %BIN%\*.obj>nul
+goto :end
+
+
+:run_iot
+if not exist %PP_TARGET% call "%0 iot"
+call %IOT_TARGET%
+goto :end
+
+
+REM BATCH SCRIPT END
+:end
 exit /b %ERRORLEVEL%
