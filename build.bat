@@ -66,7 +66,7 @@ REM Piracy Prototype
 :pp
 echo Building %PP_TARGET%
 if not exist %BIN% mkdir %BIN%
-%CL% %PP_SRC% /Fe%PP_TARGET%
+call %CL% %PP_SRC% /Fe%PP_TARGET%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
@@ -82,7 +82,7 @@ REM I/O Test
 :iot
 echo Building %IOT_TARGET%
 if not exist %BIN% mkdir %BIN%
-%CL% %IOT_SRC% /Fe%IOT_TARGET%
+call %CL% %IOT_SRC% /Fe%IOT_TARGET%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
