@@ -5,7 +5,7 @@
 # Last Edited: 12/10/26 #
 #########################
 
-#.SILENT:
+.SILENT:
 .PHONY: all clean pp run-pp iot run-iot
 
 
@@ -57,9 +57,10 @@ IOT_TARGET = $(BIN)/ioTest
 ####################
 # General Commands #
 # ##################
-all: $(PP_TARGET) $(IOT_TARGET)
+all: pp iot
 
 clean:
+	@echo "Deleting $(BIN) directory"
 	rm -rf $(BIN)
 
 
@@ -70,14 +71,16 @@ clean:
 # Piracy Prototype
 pp: $(PP_TARGET)
 
-run-pp: $(PP_TARGET)
+run-pp: pp
+	@echo "Running $(PP_TARGET)"
 	./$(PP_TARGET)
 
 
 # I/O Test
 iot: $(IOT_TARGET)
 
-run-iot: $(IOT_TARGET)
+run-iot: iot
+	@echo "Running $(IOT_TARGET)"
 	./$(IOT_TARGET)
 
 
@@ -87,11 +90,13 @@ run-iot: $(IOT_TARGET)
 
 # Piracy Prototype
 $(PP_TARGET):
+	@echo "Building $(PP_TARGET)"
 	mkdir -p $(BIN)
 	$(CC_CALL) $(PP_TARGET) $(PP_SRC)
 
 
 # I/O Test
 $(IOT_TARGET):
+	@echo "Buliding $(IOT_TARGET)"
 	mkdir -p $(BIN)
 	$(CC_CALL) $(IOT_TARGET) $(IOT_SRC)

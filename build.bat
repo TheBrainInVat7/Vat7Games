@@ -50,7 +50,9 @@ goto :end
 
 REM Delete all build artifacts and binaries
 :clean
+echo Deleting %BIN% directory...
 if exist %BIN% del /q /s %BIN%>nul & rmdir %BIN%>nul
+echo Cleanup complete
 goto :end
 
 
@@ -58,6 +60,7 @@ REM ***PROGRAM SPECIFIC COMMANDS***
 
 REM Piracy Prototype
 :pp
+echo Building %PP_TARGET%
 if not exist %BIN% mkdir %BIN%
 cl %CFLAGS% %PP_SRC% /Fo%BIN%\ /Fe%PP_TARGET%
 del /q /s %BIN%\*.obj>nul
@@ -66,12 +69,14 @@ goto :end
 
 :run_pp
 if not exist %PP_TARGET% call %0 pp
+echo Running %PP_TARGET%
 call %PP_TARGET%
 goto :end
 
 
 REM I/O Test
 :iot
+echo Building %IOT_TARGET%
 if not exist %BIN% mkdir %BIN%
 cl %CFLAGS% %IOT_SRC% /Fo%BIN%\ /Fe%IOT_TARGET%
 del /q /s %BIN%\*.obj>nul
@@ -80,6 +85,7 @@ goto :end
 
 :run_iot
 if not exist %IOT_TARGET% call %0 iot
+echo Running %IOT_TARGET%
 call %IOT_TARGET%
 goto :end
 
