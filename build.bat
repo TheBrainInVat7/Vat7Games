@@ -1,4 +1,4 @@
-@echo on
+@echo off
 setlocal
 
 REM Date Created: 12/08/26
@@ -65,7 +65,7 @@ goto :end
 
 
 :run_pp
-if not exist %PP_TARGET% call "%0 pp"
+if not exist %PP_TARGET% call %0 pp
 call %PP_TARGET%
 goto :end
 
@@ -79,7 +79,7 @@ goto :end
 
 
 :run_iot
-if not exist %PP_TARGET% call "%0 iot"
+if not exist %IOT_TARGET% call %0 iot
 call %IOT_TARGET%
 goto :end
 
