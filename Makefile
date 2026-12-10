@@ -12,10 +12,10 @@
 #####################
 # Compiler Settings #
 #####################
-CC = cc
+CC ?= cc
 
 # Use Custome libc Implementations: 0=false, 1=true
-DV7LIBC = 1
+V7LIBC ?= 0
 
 CFLAGS = \
 	-Werror \
@@ -40,7 +40,7 @@ IFLAGS = \
 DFLAGS = \
 	 -DV7LIBC=$(V7LIBC)
 
-CC_CALL = $(CC) $(CFLAGS) -o
+CC_CALL = $(CC) $(CFLAGS) $(IFLAGS) $(DFLAGS) -o
 
 
 ###############
