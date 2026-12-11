@@ -7,8 +7,12 @@
  */
 
 
+#include <v7stdbool.h>
+#include <v7stddef.h>
 #include <v7stdio.h>
 #include <v7stdlib.h>
+
+#include "ppgame.h"
 
 
 /* Clear the terminal screen. */
@@ -19,21 +23,8 @@ static void clear_screen (void) {
 }
 
 
-/* Act on a given char input value from the player. */
-static void process_input (char input) {
-	if (input == 'h') {
-		puts("---HELP---");
-		puts("Enter 'q' to quit.\n");
-	}
-	else if (input != '\n') {
-		printf("You entered '%c'.\n\n", input);
-	}
-}
-
-
 /* Get a single char, and throw away extra characters from input */
 static char check_char (void) {
-	printf("%s", "$: ");
 	char input = (char)getchar();
 	// if input is newline, user just pressed enter.
 	if (input != '\n') {
@@ -49,16 +40,22 @@ static char check_char (void) {
 /* Main game loop */
 int main (void) {
 
-	char input = '\n';
-	while (input != 'q') {
+	bool quit = false;
+	char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE] = {{'\0'}};
+	PPGameState *state = ppgame_init(text_grid);
+	while (!quit) {
 		clear_screen();
-		puts("~~~~~ Piracy Prototype ~~~~~");
-		puts("Enter 'h' to view help.\n");
-		process_input(input);
-		input = check_char();
+		for (size_t i = 0; i < PP_TERM_ROW_COUNT; i++) {
+			printf("%s\n", text_grid[i]);
+		}
+		// TODO make this controlable by the game:
+		printf("\033[8;4H");
+		char input = check_char();
+		quit = ppgame_update(input, state, text_grid);
 	}
 	clear_screen();
 	puts("Thanks for playing the Piracy Prototype!");
+	ppgame_deinit(state);
 
 	return EXIT_SUCCESS;
 }

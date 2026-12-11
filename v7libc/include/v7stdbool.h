@@ -4,7 +4,6 @@
  * Date Created: 12/10/26
  * Last Edited: 12/10/26
  * License: AGPL-3.0
- *
  */
 
 
@@ -25,4 +24,4 @@ typedef _Bool bool
 #endif
 
 
-#endif  // header guard: ifndef V7_STDBOOL_H
+#endif  // header guard: #ifndef V7_STDBOOL_H

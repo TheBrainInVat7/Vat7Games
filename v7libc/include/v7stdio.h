@@ -4,7 +4,6 @@
  * Date Created: 12/10/26
  * Last Edited: 12/10/26
  * License: AGPL-3.0
- *
  */
 
 
@@ -24,4 +23,4 @@
 #endif
 
 
-#endif  // header guard: ifndef V7_STDIO_H
+#endif  // header guard: #ifndef V7_STDIO_H

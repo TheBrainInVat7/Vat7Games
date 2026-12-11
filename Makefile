@@ -54,7 +54,7 @@ BIN = bin
 ############################
 
 # Piracy Prototype
-PP_SRC = games/PiracyPrototype/ppmain.c
+PP_SRC = games/PiracyPrototype/*.c
 PP_TARGET = $(BIN)/PiracyPrototype
 
 
