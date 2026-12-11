@@ -11,8 +11,7 @@ if not V7LIBC==1 set V7LIBC=0
 
 set CFLAGS=/std:c17 /Wall /WX /nologo
 set IFLAGS=-Iv7libc\include
-set DFLAGS="-DV7LIBC=%V7LIBC%"
-set CL=cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\
+set DFLAGS=-DV7LIBC=%V7LIBC%
 
 REM ***SOURCE FILES AND TARGETS***
 
@@ -66,7 +65,7 @@ REM Piracy Prototype
 :pp
 echo Building %PP_TARGET%
 if not exist %BIN% mkdir %BIN%
-call %CL% %PP_SRC% /Fe%PP_TARGET%
+cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\ /Fe%PP_TARGET% %PP_SRC%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
@@ -82,7 +81,7 @@ REM I/O Test
 :iot
 echo Building %IOT_TARGET%
 if not exist %BIN% mkdir %BIN%
-call %CL% %IOT_SRC% /Fe%IOT_TARGET%
+cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\ /Fe%IOT_TARGET% %IOT_SRC%
 del /q /s %BIN%\*.obj>nul
 goto :end
 
