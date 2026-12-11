@@ -16,7 +16,7 @@ set DFLAGS=-DV7LIBC=%V7LIBC%
 REM ***SOURCE FILES AND TARGETS***
 
 REM Piracy Prototype
-set PP_SRC=games\PiracyPrototype\ppmain.c
+set PP_SRC=games\PiracyPrototype\*.c
 set PP_TARGET=%BIN%\PiracyPrototype.exe
 
 
