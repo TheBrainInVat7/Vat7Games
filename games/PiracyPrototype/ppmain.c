@@ -11,12 +11,15 @@
 #include <v7stdlib.h>
 
 
-#ifdef _WIN32
-static const char *CLEAR_TERMINAL = "cls";
-#else
-static const char *CLEAR_TERMINAL = "clear";
-#endif
+/* Clear the terminal screen. */
+static void clear_screen (void) {
+	// ansi control sequence to clear screen and move cursor
+	// to top left
+	printf("\033[2J\033[;H");
+}
 
+
+/* Act on a given char input value from the player. */
 static void process_input (char input) {
 	if (input == 'h') {
 		puts("---HELP---");
@@ -28,6 +31,7 @@ static void process_input (char input) {
 }
 
 
+/* Get a single char, and throw away extra characters from input */
 static char check_char (void) {
 	printf("%s", "$: ");
 	char input = (char)getchar();
@@ -42,18 +46,19 @@ static char check_char (void) {
 }
 
 
+/* Main game loop */
 int main (void) {
 
 	char input = '\n';
 	while (input != 'q') {
-		system(CLEAR_TERMINAL);
+		clear_screen();
 		puts("~~~~~ Piracy Prototype ~~~~~");
 		puts("Enter 'h' to view help.\n");
 		process_input(input);
 		input = check_char();
 	}
-
-	puts("\n");
+	clear_screen();
+	puts("Thanks for playing the Piracy Prototype!");
 
 	return EXIT_SUCCESS;
 }
