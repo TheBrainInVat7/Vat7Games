@@ -2,7 +2,7 @@
 # Makefile              #
 #                       #
 # Created: 12/08/26     #
-# Last Edited: 12/10/26 #
+# Last Edited: 12/13/26 #
 #########################
 
 .SILENT:
@@ -18,6 +18,7 @@ CC = cc
 V7LIBC = 0
 
 CFLAGS = \
+	 -g \
 	-Werror \
 	-Wall \
 	-Wextra \
@@ -35,7 +36,8 @@ CFLAGS = \
 	-Wimplicit-fallthrough
 
 IFLAGS = \
-	 -Iv7libc/include
+	 -Iv7libc/include \
+	 -Iwindow_io/include
 
 DFLAGS = \
 	 -DV7LIBC=$(V7LIBC)
@@ -59,7 +61,8 @@ PP_TARGET = $(BIN)/PiracyPrototype
 
 
 # I/O Test
-IOT_SRC = games/IOTest/iotest.c
+IOT_SRC = games/IOTest/iotest.c \
+	  window_io/src/wayland.c
 IOT_TARGET = $(BIN)/ioTest
 
 
@@ -99,14 +102,14 @@ run-iot: iot
 ######################
 
 # Piracy Prototype
-$(PP_TARGET):
+$(PP_TARGET): $(PP_SRC)
 	@echo "Building $(PP_TARGET)"
 	mkdir -p $(BIN)
 	$(CC_CALL) $(PP_TARGET) $(PP_SRC)
 
 
 # I/O Test
-$(IOT_TARGET):
+$(IOT_TARGET): $(IOT_SRC)
 	@echo "Buliding $(IOT_TARGET)"
 	mkdir -p $(BIN)
-	$(CC_CALL) $(IOT_TARGET) $(IOT_SRC)
+	$(CC_CALL) $(IOT_TARGET) $(IOT_SRC) -lwayland-client
