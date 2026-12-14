@@ -15,29 +15,62 @@
 #include "ppgame.h"
 
 
-static const char *CMD_PROMPT = "$: ";
+/******************************************************************************
+ * GAME FUNCTIONS
+ *****************************************************************************/
+static void build_ui_base (char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE])
+{
+	for (size_t i = 0; i < PP_TERM_ROW_SIZE - 1; i++)
+	{
+		text_grid[0][i] = '#';
+		text_grid[PP_TERM_ROW_COUNT - 1][i] = '#';
+	}
+	text_grid[0][PP_TERM_ROW_SIZE - 1] = '\0';
+	text_grid[PP_TERM_ROW_COUNT - 1][PP_TERM_ROW_SIZE - 1] = '\0';
+
+	for (size_t i = 1; i < PP_TERM_ROW_COUNT - 1; i++)
+	{
+		text_grid[i][0] = '#';
+		for (size_t j = 1; j < PP_TERM_ROW_SIZE - 2; j++)
+		{
+			text_grid[i][j] = ' ';
+		}
+		text_grid[i][PP_TERM_ROW_SIZE - 2] = '#';
+		text_grid[i][PP_TERM_ROW_SIZE - 1] = '\0';
+	}
+
+	const char *label = "Day: ";
+	for (size_t i = 0; label[i] != '\0'; i++)
+	{
+		text_grid[1][2 + i] = label[i];
+	}
+}
 
 
-struct PPGameState {
+/******************************************************************************
+ * FUNCTIONS CALLED BY MAIN LOOP
+ *****************************************************************************/
+struct PPGameState
+{
 	int day;
 };
 
 
 /* Initialize the Piracy Prototype game state */
-PPGameState *ppgame_init (char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE]) {
+PPGameState *ppgame_init (char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE])
+{
 	PPGameState *state = (PPGameState *)malloc(sizeof(PPGameState));
 	state->day = 1;
 
-	snprintf(text_grid[0], PP_TERM_ROW_SIZE, "Piracy Prototype");
-	snprintf(text_grid[3], PP_TERM_ROW_SIZE, "Day: %d", state->day);
-	snprintf(text_grid[7], PP_TERM_ROW_SIZE, "%s", CMD_PROMPT);
+	build_ui_base (text_grid);
 
 	return state;
 }
 
 
 /* Deinitialize the Piracy Prototype game state */
-void ppgame_deinit (PPGameState *state) {
+void ppgame_deinit (PPGameState *state)
+{
 	free(state);
 }
 
@@ -45,14 +78,24 @@ void ppgame_deinit (PPGameState *state) {
 /* Update the Piracy Prototype game state and return a boolean
  * signaling whether the main loop should quit (true to quit). */
 bool ppgame_update (char input, PPGameState *state,
-		char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE]) {
+		char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE])
+{
+	/* Process Input */
 	bool quit = false;
 	if (input == 'q') quit = true;
-	state->day++;
-	snprintf(text_grid[0], PP_TERM_ROW_SIZE, "Piracy Prototype");
-	snprintf(text_grid[3], PP_TERM_ROW_SIZE, "Day: %d", state->day);
-	snprintf(text_grid[5], PP_TERM_ROW_SIZE, "You entered '%c'", input);
-	snprintf(text_grid[7], PP_TERM_ROW_SIZE, "%s", CMD_PROMPT);
 
+	/* Update State */
+	state->day++;
+
+	/* Build View Model */
+	char day_buf[6];
+	sprintf(day_buf, "%05d", state->day);
+	for (size_t i = 0; i < 5; i++)
+	{
+		text_grid[1][7 + i] = day_buf[i];
+	}
+
+
+	/* Communicate with Main Loop */
 	return quit;
 }

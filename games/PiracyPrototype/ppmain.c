@@ -48,8 +48,7 @@ int main (void) {
 		for (size_t i = 0; i < PP_TERM_ROW_COUNT; i++) {
 			printf("%s\n", text_grid[i]);
 		}
-		// TODO make this controlable by the game:
-		printf("\033[8;4H");
+		printf("Enter Command $: ");
 		char input = check_char();
 		quit = ppgame_update(input, state, text_grid);
 	}
