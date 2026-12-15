@@ -9,14 +9,9 @@ REM ***SET VARIABLES***
 set BIN=bin
 if not V7LIBC==1 set V7LIBC=0
 
-REM wd4668 disables Macro undefined warnings. Windows.h is generating these
-REM for a bunch of version macros. I suspect it's because my MSVC is out
-REM of date, but I can't update on my work computer due to admin privileges.
-REM wd5045 flag disables warning that mitigation would be inserted if
-REM compiled with /Qspectre flag. This flag mitigates a particular kind
-REM of potential security vulnerability tied to branch prediction at the
-REM processor level.
-set CFLAGS=/std:c17 /Wall /WX /nologo /wd4668 /wd5045
+REM removed /WX flag to treat warnings as erros because MSVC has too many
+REM warning that aren't important right now.
+set CFLAGS=/std:c17 /Wall /nologo
 set IFLAGS=-Iv7libc\include -Iwindow_io\include
 set DFLAGS=-DV7LIBC=%V7LIBC%
 
