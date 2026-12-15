@@ -10,7 +10,7 @@ set BIN=bin
 if not V7LIBC==1 set V7LIBC=0
 
 set CFLAGS=/std:c17 /Wall /WX /nologo
-set IFLAGS=-Iv7libc\include
+set IFLAGS=-Iv7libc\include window_io\include
 set DFLAGS=-DV7LIBC=%V7LIBC%
 
 REM ***SOURCE FILES AND TARGETS***
