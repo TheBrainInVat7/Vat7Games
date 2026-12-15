@@ -7,6 +7,12 @@
  */
 
 
+// Sets minimu supported version to windows 10. Copied from windows
+// example in documentation.
+// TODO look at reworking this to support older versions and making
+// sure to use code consistent with setting here.
+#define WINVER 0x0A00
+#define _WIN32_WINNT 0x0A00
 #include <windows.h>
 
 #include <v7stddef.h>
@@ -52,6 +58,11 @@ WindowContext *window_io_init (void)
 	wndclass.lpszClassName = class_name;
 	ATOM register_status = RegisterClassA(&wndclass);
 	//TODO error checking
+	if (register_status == NULL)
+	{
+		printf("Failed to register window class.\n");
+		return NULL;
+	}
 
 	//TODO put these somewhere useful
 	int width = 960;
