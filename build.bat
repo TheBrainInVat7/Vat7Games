@@ -84,7 +84,7 @@ REM I/O Test
 :iot
 echo Building %IOT_TARGET%
 if not exist %BIN% mkdir %BIN%
-cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\ /Fe%IOT_TARGET% %IOT_SRC% -luser32
+cl %CFLAGS% %IFLAGS% %DFLAGS% /Fo%BIN%\ /Fe%IOT_TARGET% %IOT_SRC% user32.lib
 del /q /s %BIN%\*.obj>nul
 goto :end
 
