@@ -20,6 +20,7 @@ int main (void) {
 		printf("Failed to initialize window context.\n");
 		return EXIT_FAILURE;
 	}
+	getchar();
 	window_io_deinit(wc);
 
 	return EXIT_SUCCESS;
