@@ -2,7 +2,7 @@
 setlocal
 
 REM Date Created: 12/08/26
-REM Last Edited: 12/10/26
+REM Last Edited: 12/15/26
 
 
 REM ***SET VARIABLES***
@@ -21,7 +21,7 @@ set PP_TARGET=%BIN%\PiracyPrototype.exe
 
 
 REM I/O Test
-set IOT_SRC=games\IOTest\iotest.c
+set IOT_SRC=games\IOTest\iotest.c window_io\src\windows.c
 set IOT_TARGET=%BIN%\ioTest.exe
 
 
