@@ -9,7 +9,10 @@ REM ***SET VARIABLES***
 set BIN=bin
 if not V7LIBC==1 set V7LIBC=0
 
-set CFLAGS=/std:c17 /Wall /WX /nologo
+REM wd4668 disables Macro undefined warnings. Windows.h is generating these
+REM for a bunch of version macros. I suspect it's because my MSVC is out
+REM of date, but I can't update on my work computer due to admin privileges.
+set CFLAGS=/std:c17 /Wall /WX /nologo /wd4668
 set IFLAGS=-Iv7libc\include -Iwindow_io\include
 set DFLAGS=-DV7LIBC=%V7LIBC%
 

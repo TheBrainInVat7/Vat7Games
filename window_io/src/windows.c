@@ -52,7 +52,7 @@ WindowContext *window_io_init (void)
 	wndclass.lpszClassName = class_name;
 	ATOM register_status = RegisterClassA(&wndclass);
 	//TODO error checking
-	if (register_status == NULL)
+	if (register_status == 0)
 	{
 		printf("Failed to register window class.\n");
 		return NULL;
