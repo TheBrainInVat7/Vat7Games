@@ -36,7 +36,7 @@ struct WindowContext
 WindowContext *window_io_init (void)
 {
 	WindowContext *wc = (WindowContext *)malloc(sizeof(WindowContext));
-	if (wc == MAP_FAILED)
+	if (wc == NULL)
 	{
 		printf("Could not allocate window context memory.\n");
 		return NULL;
@@ -52,6 +52,11 @@ WindowContext *window_io_init (void)
 	wndclass.lpszClassName = class_name;
 	ATOM register_status = RegisterClassA(&wndclass);
 	//TODO error checking
+
+	//TODO put these somewhere useful
+	int width = 960;
+	int height = 540;
+
 
 	wc->hwnd = CreateWindowEx(0,
 			class_name,
@@ -73,7 +78,7 @@ WindowContext *window_io_init (void)
 		return NULL;
 	}
 	printf("Created window.\n");
-	ShowWindow(hwnd, SW_SHOW);
+	ShowWindow(wc->hwnd, SW_SHOW);
 
 	return wc;
 }
