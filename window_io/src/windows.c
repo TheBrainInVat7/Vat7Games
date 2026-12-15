@@ -83,7 +83,7 @@ WindowContext *window_io_init (void)
 			NULL);
 
 
-	if (wc->hwnd == NULL)
+	if (wc->hwnd == 0)
 	{
 		printf("Failed to create window.\n");
 		return NULL;
