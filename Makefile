@@ -6,7 +6,7 @@
 #########################
 
 .SILENT:
-.PHONY: all clean pp run-pp iot run-iot
+.PHONY: all clean pp run-pp iot-wayland iot-x11 run-iot
 
 
 #####################
@@ -61,15 +61,17 @@ PP_TARGET = $(BIN)/PiracyPrototype
 
 
 # I/O Test
-IOT_SRC = games/IOTest/iotest.c \
-	  window_io/src/wayland.c
-IOT_TARGET = $(BIN)/ioTest
+IOT_SRC = games/IOTest/iotest.c
+IOT_SRC_WAYLAND = window_io/src/wayland.c
+IOT_SRC_X11 = window_io/src/x11.c
+IOT_TARGET_WAYLAND = $(BIN)/ioTestWayland
+IOT_TARGET_X11 = $(BIN)/ioTestX11
 
 
 ####################
 # General Commands #
 # ##################
-all: pp iot
+all: pp iot-wayland iot-x11
 
 clean:
 	@echo "Deleting $(BIN) directory..."
@@ -90,11 +92,17 @@ run-pp: pp
 
 
 # I/O Test
-iot: $(IOT_TARGET)
+iot-wayland: $(IOT_TARGET_WAYLAND)
 
-run-iot: iot
-	@echo "Running $(IOT_TARGET)"
-	./$(IOT_TARGET)
+iot-x11: $(IOT_TARGET_X11)
+
+run-iot-wayland: iot-wayland
+	@echo "Running $(IOT_TARGET_WAYLAND)"
+	./$(IOT_TARGET_WAYLAND)
+
+run-iot-x11: iot-x11
+	@echo "Running $(IOT_TARGET_X11)"
+	./$(IOT_TARGET_X11)
 
 
 ######################
@@ -109,7 +117,12 @@ $(PP_TARGET): $(PP_SRC)
 
 
 # I/O Test
-$(IOT_TARGET): $(IOT_SRC)
-	@echo "Buliding $(IOT_TARGET)"
+$(IOT_TARGET_WAYLAND): $(IOT_SRC) $(IOT_SRC_WAYLAND)
+	@echo "Buliding $(IOT_TARGET_WAYLAND)"
 	mkdir -p $(BIN)
-	$(CC_CALL) $(IOT_TARGET) $(IOT_SRC) -lwayland-client
+	$(CC_CALL) $(IOT_TARGET_WAYLAND) $(IOT_SRC) $(IOT_SRC_WAYLAND) -lwayland-client
+
+$(IOT_TARGET_X11): $(IOT_SRC) $(IOT_SRC_X11)
+	@echo "Buliding $(IOT_TARGET_X11)"
+	mkdir -p $(BIN)
+	$(CC_CALL) $(IOT_TARGET_X11) $(IOT_SRC) $(IOT_SRC_X11) -lxcb
