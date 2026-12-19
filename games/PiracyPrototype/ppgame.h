@@ -3,7 +3,7 @@
  *
  * Author: TheBrainInVat7
  * Date Created: 12/10/26
- * Last Edited: 12/10/26
+ * Last Edited: 12/18/26
  * LICENCE: AGPL 3.0
  */
 
@@ -15,22 +15,21 @@
 #include <v7stdbool.h>
 
 
-/* 81 for 80 columns and a null terminator */
-#define PP_TERM_ROW_SIZE 81
-#define PP_TERM_ROW_COUNT 24
 typedef struct PPGameState PPGameState;
 
 
 /* Initialize the Piracy Prototype game state */
-PPGameState *ppgame_init (char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE]);
+PPGameState *ppgame_init (void);
 
 /* Deinitialize the Piracy Prototype game state */
 void ppgame_deinit (PPGameState *state);
 
 /* Update the Piracy Prototype game state and return a boolean
  * signaling whether the main loop should quit (true to quit). */
-bool ppgame_update (char input, PPGameState *state,
-		char text_grid[PP_TERM_ROW_COUNT][PP_TERM_ROW_SIZE]);
+bool ppgame_update (char *input, PPGameState *state);
+
+/* Print to the console as appropriate for the current game state */
+void ppgame_display (PPGameState *state);
 
 
 #endif  // header guard: #ifndef V7_PPGAME_H
