@@ -2,7 +2,7 @@
  *
  * Author: TheBrainInVat7
  * Date Created: 12/15/26
- * Last Edited: 12/15/26
+ * Last Edited: 12/18/26
  * License: AGPL-3.0
  */
 
@@ -10,10 +10,10 @@
 #include <windows.h>
 
 #include <v7stddef.h>
-#include <v7stdio.h>
 #include <v7stdlib.h>  //TODO maybe use native allocation not malloc
 
 #include "window_io.h"
+#include "v7logging.h"
 
 
 /* Windows Boilerplate */
@@ -38,10 +38,11 @@ WindowContext *window_io_init (void)
 	WindowContext *wc = (WindowContext *)malloc(sizeof(WindowContext));
 	if (wc == NULL)
 	{
-		printf("Could not allocate window context memory.\n");
+		V7_LOG_INFO("%s",
+			"Could not allocate window context memory.\n");
 		return NULL;
 	}
-	printf("Allocated window context.\n");
+	V7_LOG_INFO("%s", "Allocated window context.\n");
 
 	/* Create Windows Window */
 	HINSTANCE hInstance = GetModuleHandle(NULL);
@@ -54,7 +55,7 @@ WindowContext *window_io_init (void)
 	//TODO error checking
 	if (register_status == 0)
 	{
-		printf("Failed to register window class.\n");
+		V7_LOG_INFO("%s", "Failed to register window class.\n");
 		return NULL;
 	}
 
@@ -79,10 +80,10 @@ WindowContext *window_io_init (void)
 
 	if (wc->hwnd == NULL)
 	{
-		printf("Failed to create window.\n");
+		V7_LOG_INFO("%s", "Failed to create window.\n");
 		return NULL;
 	}
-	printf("Created window.\n");
+	V7_LOG_INFO("%s", "Created window.\n");
 	ShowWindow(wc->hwnd, SW_SHOW);
 
 	return wc;
@@ -96,5 +97,5 @@ void window_io_deinit (WindowContext *wc)
 	//TODO destroy window resources
 
 	free(wc);
-	printf("Window Context memory unallocated\n");
+	V7_LOG_INFO("%s", "Window Context memory unallocated\n");
 }

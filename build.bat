@@ -2,7 +2,7 @@
 setlocal
 
 REM Date Created: 12/08/26
-REM Last Edited: 12/15/26
+REM Last Edited: 12/18/26
 
 
 REM ***SET VARIABLES***
@@ -12,7 +12,7 @@ if not V7LIBC==1 set V7LIBC=0
 REM removed /WX flag to treat warnings as erros because MSVC has too many
 REM warning that aren't important right now.
 set CFLAGS=/std:c17 /Wall /nologo
-set IFLAGS=-Iv7libc\include -Iwindow_io\include
+set IFLAGS=-Iv7libc\include -Iwindow_io\include -Ilogging\include
 set DFLAGS=-DV7LIBC=%V7LIBC%
 
 REM ***SOURCE FILES AND TARGETS***

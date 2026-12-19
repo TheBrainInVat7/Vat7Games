@@ -37,7 +37,8 @@ CFLAGS = \
 
 IFLAGS = \
 	 -Iv7libc/include \
-	 -Iwindow_io/include
+	 -Iwindow_io/include \
+	 -Ilogging/include
 
 DFLAGS = \
 	 -DV7LIBC=$(V7LIBC)

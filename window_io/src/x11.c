@@ -2,7 +2,7 @@
  *
  * Author: TheBrainInVat7
  * Date Created: 12/15/26
- * Last Edited: 12/15/26
+ * Last Edited: 12/18/26
  * License: AGPL-3.0
  */
 
@@ -11,9 +11,9 @@
 #include <xcb/xcb.h>
 
 #include <v7stddef.h>
-#include <v7stdio.h>
 
 #include "window_io.h"
+#include "v7logging.h"
 
 
 struct WindowContext
@@ -29,17 +29,18 @@ WindowContext *window_io_init (void)
 			-1, 0);
 	if (wc == MAP_FAILED)
 	{
-		printf("Could not allocate window context memory.\n");
+		V7_LOG_INFO("%s",
+			"Could not allocate window context memory.\n");
 		return NULL;
 	}
-	printf("Allocated window context.\n");
+	V7_LOG_INFO("%s", "Allocated window context.\n");
 	wc->xcb_connection = xcb_connect(NULL, NULL);
 	if (wc->xcb_connection == NULL)
 	{
-		printf("Failed to connect to X server.\n");
+		V7_LOG_INFO("%s", "Failed to connect to X server.\n");
 		return NULL;
 	}
-	printf("Connected to X server.\n");
+	V7_LOG_INFO("%s", "Connected to X server.\n");
 	return wc;
 }
 
@@ -51,8 +52,8 @@ void window_io_deinit (WindowContext *wc)
 	if (wc->xcb_connection != NULL)
 	{
 		xcb_disconnect(wc->xcb_connection);
-		printf("X server disconnected.\n");
+		V7_LOG_INFO("%s", "X server disconnected.\n");
 	}
 	munmap(wc, sizeof(WindowContext));
-	printf("Window Context memory unallocated\n");
+	V7_LOG_INFO("%s", "Window Context memory unallocated\n");
 }
